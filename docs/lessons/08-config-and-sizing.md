@@ -304,13 +304,9 @@ $$
 
 官方仓库的 dtype 统计是 35,951,817,904 个 BF16 参数和 4,800 个 FP32 参数。两者合计 35,951,822,704 个参数，对应 71,903,655,008 Byte 权重有效载荷。
 
-所以“A3B”不能解释为：
+“A3B”描述单个 token 在主模型中用到的参数量级。下一条请求可能选中另一组专家，所以不能只给当前 token 用到的参数留空间。
 
-- 模型只需要加载 3B 权重；
-- 每层有一个 3B 大小的专家；
-- 35B 模型的显存与 3B Dense 模型相同。
-
-它描述的是每 token 激活参数的取整口径。
+核对完整权重时，打开 `model.safetensors.index.json`，读取 `metadata.total_size`。同样叫 35B-A3B，[Qwen3.5 的索引](https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/59d61f3ce65a6d9863b86d2e96597125219dc754/model.safetensors.index.json)给出约 66.97 GiB，[Qwen4 的索引](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/model.safetensors.index.json)却有 105.84 GiB。两者每层的专家数量和宽度相同。差额主要来自一张额外的词组参数表，见[第 13 课](13-qwen4-inference.md)。索引能核对所有张量的总大小；估算单卡常驻权重时，还要看运行时加载哪些模块、放在哪台设备上、怎样切分。
 
 ## 6. 权重容量估算
 
