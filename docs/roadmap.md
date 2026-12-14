@@ -42,7 +42,7 @@
 第 12 课  N-gram Embedding 与推理状态
 ```
 
-三课不重新讲一遍 Decoder。它们分别接续第 2 课的残差骨架、第 3 课的 Attention 计算，以及第 6、8 课的请求状态和资源估算。
+三课分别接续第 2 课的残差连接、第 3 课的 Attention 计算，以及第 6、8 课的请求状态和资源估算。第 13 课用 Qwen4-35B-A3B 串起这三项结构：先跟踪一个 token 经过前四层，再根据权重索引和缓存布局判断显存是否够用。
 
 ## 贯穿课程的分析主线
 
@@ -71,8 +71,9 @@
 | [10](lessons/10-gated-residual.md) | Gated Residual 与 Decoder Layer 数据流 | 手算 GR Read/Write，区分跨层残差支路与跨 token 请求状态 |
 | [11](lessons/11-qwen-sparse-attention.md) | Qwen Sparse Attention 的计算过程 | 解释微块压缩、索引器、Top-K 和核心 Attention 的分工 |
 | [12](lessons/12-ngram-embedding.md) | N-gram Embedding 与推理状态 | 手算哈希查表和 PLE 注入，汇总新结构的参数与请求状态 |
+| [13](lessons/13-qwen4-inference.md) | Qwen4-35B-A3B 的模型结构与推理开销 | 区分支路数和专家分配次数，对比权重与不同请求组合的缓存需求 |
 
-完成 0～9 课后，可以阅读[长上下文扩容评审](capstone.md)，也可以进入第 10～12 课的新结构专题。案例使用 Qwen3.5-9B；进阶专题使用 Qwen3.8-Flash-Next，两者的配置数字分别核对。
+完成第 0～9 课后，可以先阅读使用 Qwen3.5-9B 的[长上下文扩容评审](capstone.md)，或直接进入第 10～13 课。
 
 ## 配套实验与补充专题
 
@@ -97,12 +98,13 @@
 → 推出显存、计算、访存或通信影响
 ```
 
-课程使用四个模型版本：
+课程使用五个模型版本：
 
 - Qwen3.5-9B-Base 用于核对 Dense 架构、层数和 shape；
 - post-trained Qwen3.5-9B 用于 Chat Template、Tokenizer、多模态输入和生成行为；
 - Qwen3.5-35B-A3B 用于 MoE、总参数和激活参数；
-- Qwen3.8-Flash-Next 用于 GR、QSA、N-gram Embedding 和新请求状态。
+- Qwen3.8-Flash-Next 用于 GR、QSA、N-gram Embedding 和新请求状态；
+- Qwen4-35B-A3B 用于分析完整模型的推理开销，与 Qwen3.5-35B-A3B 对照。
 
 涉及配置、实现或真实数字时，正文会链接到固定 revision。教学用数值会明确说明，不会伪装成真实模型输出。
 
@@ -135,3 +137,5 @@
 - [Qwen3.8-Flash-Next 技术报告，revision 6988587](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/69885871a64393807d988b27b1b5e380e8f28526/tech_report.pdf)
 - [Qwen3.8-Flash-Next 配置，revision de4b8e4](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/de4b8e4d43b917e7706784d8bb445c9af86a3540/config.json)
 - [Transformers 参考实现，revision 281dd53](https://github.com/huggingface/transformers/blob/281dd533060988a1de8d063c4c1ea72b304a2bb8/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py)
+- [Qwen4-35B-A3B 配置，revision c93e56b](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json)
+- [Transformers Qwen4 MoE 实现，revision 2b15259](https://github.com/huggingface/transformers/blob/2b15259ebc1d85032c9b0e8b80a18e71e7199dcc/src/transformers/models/qwen4_moe/modeling_qwen4_moe.py)

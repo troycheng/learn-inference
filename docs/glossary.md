@@ -158,7 +158,7 @@
 | 输出门控 | Output Gate / `z` | 在状态读出并归一化后，逐元素调节本层输出 |
 | 分块递归计算 | Chunk Gated Delta Rule | 把已知序列的递归更新改写为分块矩阵计算，并在块间传递状态 |
 
-## Qwen3.8-Flash-Next 进阶结构
+## Qwen3.8-Flash-Next 与 Qwen4-35B-A3B 的进阶结构
 
 | 正文用词 | 英文或代码名 | 简短含义 |
 | --- | --- | --- |
@@ -168,6 +168,7 @@
 | 门控残差写入 | GR Write | 用每支路一个系数，把子层输出写回多条残差支路 |
 | Qwen 稀疏注意力 | Qwen Sparse Attention / QSA | 先用轻量索引器选择候选位置，再对候选位置的原始 K/V 执行正式 Attention |
 | 索引器 | Indexer | 为压缩后的历史微块打分并选择候选位置的轻量 Q/K 模块 |
+| 微块 Key | Compressed Key | 由一组连续位置的索引 Key 合成，供索引器给微块打分。它不能替代正式 Attention 的 K/V |
 | 微块 | Micro-block | 索引器中由若干连续 token 组成的压缩单位；选中后会展开回原始 token 位置 |
 | QSA Token 预算 | Token Budget / `indexer_budget` | 选中完整微块展开后的 token 数上限；不足一块的尾部另行保留，不限制 KV Cache 容量 |
 | N-gram Embedding | N-gram Embedding | 用当前位置和左侧若干 Token ID 的哈希组合查表，取得局部词组向量 |

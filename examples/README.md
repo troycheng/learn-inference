@@ -19,6 +19,7 @@
 | [`gated_residual_walkthrough.py`](gated_residual_walkthrough.py) | 第 10 课 | 两支路 GR Read 的逐元素门控与 GR Write |
 | [`qsa_walkthrough.py`](qsa_walkthrough.py) | 第 11 课 | 微块编号、Top-K、尾部候选上限、稀疏 Attention 与数据规模 |
 | [`ngram_embedding_walkthrough.py`](ngram_embedding_walkthrough.py) | 第 12 课 | N-gram 哈希、参数表容量与局部卷积的历史复用 |
+| [`qwen4_walkthrough.py`](qwen4_walkthrough.py) | 第 13 课 | 对比两个 35B-A3B 的专家规模、权重索引、查表量和不同请求组合的缓存需求 |
 | [`request_budget_walkthrough.py`](request_budget_walkthrough.py) | 综合案例 | 长上下文的逻辑 KV、TP 下每 Rank KV 与双副本分流 |
 
 在仓库根目录运行：
@@ -39,9 +40,12 @@ python3 examples/speculative_decoding_walkthrough.py
 python3 examples/gated_residual_walkthrough.py
 python3 examples/qsa_walkthrough.py
 python3 examples/ngram_embedding_walkthrough.py
+python3 examples/qwen4_walkthrough.py
 python3 examples/request_budget_walkthrough.py
 ```
 
 每个脚本都会打印中间结果，并用断言检查正文中的关键数值。它们用于复核公式和口径，不是模型 benchmark，也不能替代端到端压测。
 
 完整前向实验默认打印生成结果和对照检查。需要逐层核对向量时，运行 `python3 examples/full_forward_walkthrough.py --trace`。
+
+第 13 课默认读取[两个模型的配置和权重索引摘录](data/qwen_35b.json)，其中 `layer_pattern` 是每四层重复一次的原始排列。运行 `python3 examples/qwen4_walkthrough.py --verify-sources` 会从 Hugging Face 读取两个固定版本的 `config.json` 和 `model.safetensors.index.json`，核对配置字段、层序、路由器、QSA 索引器和总字节数，不下载权重分片。

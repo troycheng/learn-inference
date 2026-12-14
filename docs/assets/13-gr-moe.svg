@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="955" viewBox="0 0 1060 955" role="img" aria-labelledby="title desc">
+  <title id="title">四条残差支路，只做一次专家路由</title>
+  <desc id="desc">保留输入 R，GR 读出一个 x，MoE 只对 x 路由一次。共享分支与路由分支合成一个 y，把 y 按四个系数分别加回 R。</desc>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#40577a"/></marker>
+  </defs>
+  <style>
+    text {font-family:Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;fill:#172b48;text-anchor:middle;font-size:21px}
+    .title {font-size:29px;font-weight:700;text-anchor:start}
+    .head {font-size:22px;font-weight:700}
+    .dim {font-size:18px;fill:#425778}
+    .label {font-weight:700;font-size:18px;fill:#274b8b}
+    rect {stroke-width:2}
+    .data {fill:#f1f6ff;stroke:#5982d5}
+    .route {fill:#f5f1ff;stroke:#9376d7}
+    .write {fill:#ebfaf4;stroke:#35a184}
+    .gold {fill:#fff6e9;stroke:#d6892c}
+    .flow {fill:none;stroke:#40577a;stroke-width:2.4;marker-end:url(#arr)}
+    .line {stroke:#40577a;stroke-width:2.4;fill:none}
+  </style>
+  <rect width="1060" height="955" fill="#fff"/>
+  <text class="title" x="36" y="52">四条残差支路，只做一次专家路由</text>
+  <rect x="153" y="90" width="754" height="84" class="data" style="stroke-width:3"/>
+  <text x="530" y="122" class="head">位置 3：“推理”　·　第 4 层 QSA 写回后的 R</text>
+  <text x="530" y="154" class="dim">R1、R2、R3、R4　每条 2048 维</text>
+  <path class="flow" d="M530 174V212"/>
+  <rect x="238" y="215" width="584" height="76" rx="15" class="data"/>
+  <text class="head" x="530" y="246">GR 先归一化各条支路</text>
+  <text class="dim" x="530" y="274">逐元素门控后取平均，同时算出四个写入系数</text>
+  <path class="flow" d="M530 291V325"/>
+  <rect x="320" y="328" width="420" height="58" class="data"/>
+  <text x="530" y="365" class="head">一个 MoE 输入 x　[2048]</text>
+  <path class="flow" d="M530 386V416H334V446"/>
+  <path class="flow" d="M530 416H733V446"/>
+  <rect x="155" y="449" width="358" height="123" rx="14" class="route"/>
+  <text class="head" x="334" y="483">路由器从 256 个专家中选 8 个</text>
+  <text x="334" y="518" class="dim">执行选中的 8 个专家</text>
+  <text x="334" y="547" class="dim">按归一化后的 8 个权重求和</text>
+  <rect x="561" y="449" width="344" height="123" rx="14" class="gold"/>
+  <text class="head" x="733" y="483">执行共享专家</text>
+  <text x="733" y="518" class="dim">由 x 计算 1 个 Sigmoid 系数</text>
+  <text x="733" y="547" class="dim">乘到共享专家的输出上</text>
+  <path class="flow" d="M334 572V627H423"/>
+  <path class="flow" d="M733 572V627H637"/>
+  <rect x="426" y="597" width="208" height="60" rx="12" class="route"/>
+  <text x="530" y="635" class="head">两路相加</text>
+  <path class="flow" d="M530 657V688"/>
+  <rect x="320" y="691" width="420" height="58" class="data"/>
+  <text x="530" y="728" class="head">同一份更新量 y　[2048]</text>
+  <path class="flow" d="M530 749V793"/>
+  <path class="flow" d="M153 132H70V826H150"/>
+  <path class="flow" d="M822 253H990V826H910"/>
+  <rect x="24" y="302" width="97" height="87" fill="#fff"/>
+  <text class="label" x="70" y="336">保留</text>
+  <text class="label" x="70" y="365">原输入 R</text>
+  <rect x="931" y="302" width="118" height="87" fill="#fff"/>
+  <text class="label" x="990" y="336">写入系数</text>
+  <text class="label" x="990" y="365">s1 至 s4</text>
+  <rect x="153" y="796" width="754" height="63" rx="13" class="write"/>
+  <text x="530" y="836" class="head">GR 写回：原支路 + 该支路的系数 × y</text>
+  <path class="flow" d="M248 859V889"/>
+  <rect x="163" y="892" width="170" height="48" class="write"/>
+  <text x="248" y="924">R1 + s1 × y</text>
+  <path class="flow" d="M436 859V889"/>
+  <rect x="351" y="892" width="170" height="48" class="write"/>
+  <text x="436" y="924">R2 + s2 × y</text>
+  <path class="flow" d="M624 859V889"/>
+  <rect x="539" y="892" width="170" height="48" class="write"/>
+  <text x="624" y="924">R3 + s3 × y</text>
+  <path class="flow" d="M812 859V889"/>
+  <rect x="727" y="892" width="170" height="48" class="write"/>
+  <text x="812" y="924">R4 + s4 × y</text>
+</svg>

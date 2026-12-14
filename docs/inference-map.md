@@ -1,13 +1,13 @@
 # 大模型推理链路速查
 
-这张图把第 0～9 课的基础主线画在一次完整生成中。第 10～12 课继续使用同一条链路，并在 Decoder 中加入 GR、QSA 和 N-gram Embedding。复习时先沿蓝色箭头跟踪本轮数据，再看 Decoder Layer 留下了哪些请求状态。
+这张图对应第 0～9 课的一次完整生成。先沿蓝色箭头跟踪本轮数据，再看 Decoder Layer 留下了哪些请求状态。第 10～12 课分别讲 GR、QSA 和 N-gram Embedding；[第 13 课](lessons/13-qwen4-inference.md)画出了它们在 Qwen4-35B-A3B 中的位置。
 
 ![一次大模型生成中的数据、计算和请求状态](assets/course-inference-map.svg)
 
 ## 读图顺序
 
 1. 用户输入先变成模型可以接收的 `[B,T,H]` 向量。文字经过 Chat Template、Tokenizer 和 Embedding；图片或视频经过视觉编码器。
-2. Qwen3.5 的每个 Decoder Layer 都接收和输出 `[B,T,H]`。Token Mixer 让当前位置利用自己和前文的信息，FFN 加工单个 token 内部的特征。Qwen3.8 的层间数据由 GR 扩展为 `[B,T,4H]`，进入 Token Mixer 或 MoE 前再读回 `[B,T,H]`。
+2. Qwen3.5 的每个 Decoder Layer 都接收和输出 `[B,T,H]`。Token Mixer 让当前位置利用自己和前文的信息，FFN 加工单个 token 内部的特征。Qwen3.8-Flash-Next 和 Qwen4-35B-A3B 在层间传递 `[B,T,4H]`，进入 Token Mixer 或 MoE 前再读回 `[B,T,H]`。
 3. Full Attention 层保存随缓存长度增长的 KV Cache。Gated DeltaNet 层保存固定 shape 的卷积状态和递归状态。
 4. LM Head 把最后的隐藏状态变成词表 Logits。贪心或采样选出的 Token ID 会成为下一轮 Decode 的输入。
 5. Prefill 和 Decode 执行同一套模型权重。Prefill 处理已经给出的 Prompt，Decode 每轮处理刚刚确定的新 token。

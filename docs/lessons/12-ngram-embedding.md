@@ -256,7 +256,7 @@ PLE 的卷积还需要另一份历史：前面 9 个位置的归一化门控向�
 | 正式 K/V Cache | 12 个 QSA 层 | 是 |
 | 索引器原始 Key | 12 个 QSA 层 | 是 |
 
-QSA 核心 Attention 的完整微块预算为 2048 个位置，另加最多 3 个尾部位置。它仍保存完整历史 K/V 和索引器 Key；索引器自身的数据访问要另算，见第 11 课。
+QSA 核心 Attention 的完整微块预算为 2048 个位置，另加最多 3 个尾部位置。上表采用 Qwen3.8-Flash-Next 的参考实现。[第 11 课](11-qwen-sparse-attention.md)对比了两种索引器缓存方式，它们都保留正式 K/V。
 
 ### 7.3 固定大小或临时状态
 
@@ -321,6 +321,6 @@ QSA 状态按上下文长度计算；GDN 状态、最近两个 Token ID 和 PLE 
 
 ---
 
-[上一课：Qwen Sparse Attention 的计算过程](11-qwen-sparse-attention.md) · [返回课程路线](../roadmap.md)
+[上一课：Qwen Sparse Attention 的计算过程](11-qwen-sparse-attention.md) · [返回课程路线](../roadmap.md) · [下一课：Qwen4-35B-A3B 的模型结构与推理开销](13-qwen4-inference.md)
 
 学完本课后，可以重新阅读[第 8 课：模型配置与资源估算](08-config-and-sizing.md)和[第 9 课：推理优化的分析与评估](09-optimization-judgment.md)，把其中的状态公式和优化分类应用到这套新结构。

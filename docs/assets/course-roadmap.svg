@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 700" width="1680" height="700" role="img" aria-labelledby="title desc">
   <title id="title">课程学习路线</title>
-  <desc id="desc">课程分为四个阶段：建立基础计算主线，理解 Qwen3.5 模型结构，学习资源估算与优化评估，再将同一方法用于 Gated Residual、Qwen Sparse Attention 和 N-gram Embedding。</desc>
+  <desc id="desc">第 0 至第 9 课讲 Qwen3.5 的模型计算、执行和资源估算，第 10 至第 13 课讲 Qwen3.8 的三项结构和 Qwen4-35B-A3B 的推理开销。</desc>
   <style>
     text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111827; }
     .title { font-size: 34px; font-weight: 700; }
@@ -17,7 +17,7 @@
   </defs>
   <rect width="1680" height="700" fill="#ffffff"/>
   <text x="48" y="58" class="title">课程学习路线</text>
-  <text x="48" y="89" class="subtitle">先掌握 Decoder 的基础计算，再分析模型执行和资源；最后用同一方法学习新结构。</text>
+  <text x="48" y="89" class="subtitle">从一次文本生成开始，逐层分析 Decoder，最后比较两个 35B-A3B 模型的推理开销。</text>
 
   <path d="M405 360 H438" class="edge"/>
   <path d="M815 360 H848" class="edge"/>
@@ -65,12 +65,13 @@
     <rect x="1270" y="126" width="365" height="470" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
     <rect x="1294" y="150" width="82" height="26" rx="13" fill="#fed7aa"/>
     <text x="1335" y="168" class="stage-number" text-anchor="middle" fill="#c2410c">进阶专题</text>
-    <text x="1294" y="210" class="stage-title">Qwen3.8 新结构</text>
-    <text x="1294" y="278" class="lesson">第 10 课　Gated Residual</text><text x="1312" y="303" class="detail">四支路的读取与写入</text>
-    <text x="1294" y="365" class="lesson">第 11 课　QSA</text><text x="1312" y="390" class="detail">微块索引与稀疏 Attention</text>
-    <text x="1294" y="452" class="lesson">第 12 课　N-gram Embedding</text><text x="1312" y="477" class="detail">哈希查表、PLE 与主机预取</text>
+    <text x="1294" y="210" class="stage-title">Qwen3.8 与 Qwen4</text>
+    <text x="1294" y="255" class="lesson">第 10 课　Gated Residual</text><text x="1312" y="278" class="detail">四条支路的读取与写入</text>
+    <text x="1294" y="316" class="lesson">第 11 课　QSA</text><text x="1312" y="339" class="detail">微块索引与稀疏 Attention</text>
+    <text x="1294" y="377" class="lesson">第 12 课　N-gram Embedding</text><text x="1312" y="400" class="detail">哈希查表、PLE 与主机预取</text>
+    <text x="1294" y="438" class="lesson">第 13 课　Qwen4-35B-A3B</text><text x="1312" y="461" class="detail">专家路由、权重与请求状态</text>
     <rect x="1294" y="518" width="317" height="46" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
-    <text x="1452" y="547" class="outcome" text-anchor="middle">把原理迁移到下一代结构</text>
+    <text x="1452" y="547" class="outcome" text-anchor="middle">评估新模型的显存需求</text>
   </g>
 
   <rect x="40" y="632" width="1595" height="44" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>

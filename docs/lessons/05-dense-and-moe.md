@@ -263,7 +263,9 @@ Decoder Layer 数               = 40
 | 共享专家门控 | `[M,1]` | 每个 token 一个 Sigmoid 系数 |
 | MoE 输出 | `[B,T,2048]` | 恢复 token 顺序和原 shape |
 
-入口和出口仍是 `[B,T,H]`，所以 MoE 外侧的残差连接不需要改变。
+在 Qwen3.5 中，MoE 返回的 `[B,T,H]` 可以直接与原输入逐元素相加。
+
+同样是 256 选 8，[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json) 在层间传递四条残差支路。四条支路先合成一个 `H` 维输入，所以每个 token 在这一层仍然只选 8 个路由专家。[第 13 课](13-qwen4-inference.md)沿用上面的 `[1.74,0.89]`，演示同一份输出如何分别写回四条支路。
 
 ## 7. 为什么运行时要按专家重新排列 token
 
